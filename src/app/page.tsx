@@ -38,7 +38,7 @@ export default function HomePage() {
           </section>
         </div>
       ) : (
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full overscroll-none">
           <MapViewport />
           <ActiveNavHUD
             onEndTrip={() => void getController().stop()}
