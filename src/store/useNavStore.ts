@@ -13,6 +13,7 @@ import type {
   TravelMode,
 } from '@/types/navigation';
 import type { TranscriptEntry, VoiceOrbState } from '@/types/gemini-live';
+import type { RecentDestination } from '@/lib/local-preferences';
 
 interface NavState {
   // Setup
@@ -20,7 +21,9 @@ interface NavState {
   originLabel: string;
   destination: LatLng | null;
   destinationName: string;
+  destinationSecondaryText: string;
   destinationPlaceId: string | null;
+  recentDestinations: RecentDestination[];
   travelMode: TravelMode;
   listeningMode: ListeningMode;
   placeSuggestions: PlaceSuggestion[];
@@ -60,8 +63,10 @@ interface NavState {
   setDestination: (
     loc: LatLng | null,
     name?: string,
-    placeId?: string | null
+    placeId?: string | null,
+    secondaryText?: string
   ) => void;
+  setRecentDestinations: (destinations: RecentDestination[]) => void;
   setTravelMode: (mode: TravelMode) => void;
   setListeningMode: (mode: ListeningMode) => void;
   setPlaceSuggestions: (suggestions: PlaceSuggestion[]) => void;
@@ -112,7 +117,9 @@ export const useNavStore = create<NavState>((set, get) => ({
   originLabel: 'Current GPS Location',
   destination: null,
   destinationName: '',
+  destinationSecondaryText: '',
   destinationPlaceId: null,
+  recentDestinations: [],
   travelMode: 'DRIVE',
   listeningMode: 'VAD_HANDS_FREE',
   placeSuggestions: [],
@@ -148,12 +155,16 @@ export const useNavStore = create<NavState>((set, get) => ({
       origin: loc,
       ...(label !== undefined ? { originLabel: label } : {}),
     }),
-  setDestination: (loc, name, placeId) =>
+  setDestination: (loc, name, placeId, secondaryText) =>
     set({
       destination: loc,
       ...(name !== undefined ? { destinationName: name } : {}),
       ...(placeId !== undefined ? { destinationPlaceId: placeId } : {}),
+      ...(secondaryText !== undefined
+        ? { destinationSecondaryText: secondaryText }
+        : {}),
     }),
+  setRecentDestinations: (recentDestinations) => set({ recentDestinations }),
   setTravelMode: (mode) => set({ travelMode: mode }),
   setListeningMode: (mode) => set({ listeningMode: mode }),
   setPlaceSuggestions: (suggestions) => set({ placeSuggestions: suggestions }),

@@ -7,6 +7,7 @@ import { ActiveNavHUD } from '@/components/ActiveNavHUD';
 import { PocketModeOverlay } from '@/components/PocketModeOverlay';
 import { SimulatorControls } from '@/components/SimulatorControls';
 import { TranscriptDrawer } from '@/components/TranscriptDrawer';
+import { InstallAppPrompt } from '@/components/InstallAppPrompt';
 import { NavigationController } from '@/lib/navigation-controller';
 import { useNavStore } from '@/store/useNavStore';
 
@@ -28,8 +29,8 @@ export default function HomePage() {
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-[#090D16] text-white">
       {!isActive ? (
-        <div className="grid h-full lg:grid-cols-[420px_1fr]">
-          <aside className="border-r border-slate-800 bg-[#0B1220]">
+        <div className="grid h-full min-h-0 lg:grid-cols-[420px_1fr]">
+          <aside className="h-full min-h-0 overflow-hidden border-r border-slate-800 bg-[#0B1220]">
             <SetupPanel onStart={() => void getController().start()} />
           </aside>
           <section className="hidden h-full lg:block">
@@ -52,6 +53,7 @@ export default function HomePage() {
 
       <PocketModeOverlay onToggleTalk={() => getController().toggleTalk()} />
       <TranscriptDrawer />
+      {!isActive && <InstallAppPrompt />}
 
       {/* Persistent Google attribution chip */}
       <div className="pointer-events-none absolute bottom-2 left-2 z-[5] rounded bg-black/50 px-2 py-1 text-[10px] text-slate-400">

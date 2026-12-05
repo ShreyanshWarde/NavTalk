@@ -9,6 +9,7 @@ import {
   acquireHardwareLocks,
   primeSilentKeepalive,
 } from '@/lib/hardware-locks';
+import { saveRecentDestination } from '@/lib/local-preferences';
 import {
   formatArrivalTrigger,
   formatRerouteTrigger,
@@ -60,6 +61,17 @@ export class NavigationController {
       // 3. Compute route
       const route = await this.computeRoute();
       store.setRoute(route);
+      if (store.destinationPlaceId && store.destinationName) {
+        const updated = saveRecentDestination({
+          placeId: store.destinationPlaceId,
+          mainText: store.destinationName,
+          secondaryText: store.destinationSecondaryText,
+          fullText: store.destinationSecondaryText
+            ? `${store.destinationName}, ${store.destinationSecondaryText}`
+            : store.destinationName,
+        });
+        store.setRecentDestinations(updated);
+      }
       store.setNavigationStatus('NAVIGATING');
       store.setSimulatorPlaying(store.simulatorEnabled);
 
