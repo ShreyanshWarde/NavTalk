@@ -94,6 +94,14 @@ export function SetupPanel({ onStart }: SetupPanelProps) {
             }),
           });
           const data = await res.json();
+          if (!res.ok) {
+            useNavStore
+              .getState()
+              .setErrorMessage(data.error || 'Place search failed');
+            setPlaceSuggestions([]);
+            return;
+          }
+          useNavStore.getState().setErrorMessage(null);
           setPlaceSuggestions(data.suggestions ?? []);
         } catch {
           setPlaceSuggestions([]);
